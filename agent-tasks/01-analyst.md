@@ -1,6 +1,6 @@
 # Задача Codex: analyst → spec.md
 
-**Статус:** заблокировано до реальных интервью и решения тимлида.
+**Статус:** спецификация подготовлена Analyst и утверждена тимлидом. [Спецификация](../spec.md) · [Журнал](../agent-status-v4.md)
 
 **Роль:** `.codex/agents/analyst.toml`. **Скилл:** `$analyst` из `.agents/skills/analyst/SKILL.md`.
 
