@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+let code=['content.js','lesson.js','campaign.js','academy.js','polish-data.js','engine.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n');
+vm.runInNewContext(code+`\n
+function answer(q){if(q.kind==='number')return q.chapter?String(q.correct):q.id==='num'?'1/2':'0,5';if(q.kind==='match'){let m=MATCH[q.id];return m.xs.map(x=>m.ys.find(y=>m.rule==='gt'?y>x:y===2*x));}return q.correct;}
+for(let q of TASKS){assert(correct(q,answer(q)),q.id);assert(!correct(q,q.kind==='number'?'1/0':[]),q.id);assert(topicBy(q.skill));}
+assert(new Set(TASKS.map(q=>q.id)).size===TASKS.length);assert(new Set(ROOMS.map(r=>r.id)).size===ROOMS.length);assert(new Set(TOPICS.map(t=>t.id)).size===TOPICS.length);
+for(let t of TOPICS){assert(LESSONS[t.id]);for(let q of LESSONS[t.id].checks)assert(q[2]>=0&&q[2]<q[1].length);}
+for(let [a,b] of EDGES){assert(roomBy(a));assert(roomBy(b));assert(chapterOf(roomBy(a))===chapterOf(roomBy(b)));}
+for(let r of ROOMS){if(r.task)assert(taskBy(r.task));if(r.foe)assert(FOES[r.foe]);}for(let f of Object.values(FOES))for(let p of f.phases)for(let q of p.tasks){assert(taskBy(q));assert(taskBy(q).skill===p.skill||f===FOES.judge||f===FOES.sentinel||f===FOES.warden);}
+let z=initial();z.certified=TOPICS.map(t=>t.id);z.started=true;z.room='boss';mark(z,'gallery');mark(z,'bridge');mark(z,'stairs');mark(z,'library');assert(!advanceRegion(z));
+function win(z,f){assert(startBattle(z,f));let turns=0;while(z.battle&&turns++<30){let b=z.battle,q=taskBy(b.task);assert(submit(z,answer(q)).ok);assert(b.status==='open');assert(combatAct(z,z.focus>=2?'spell':'strike'));}assert(!z.battle);}
+win(z,'judge');assert(!z.completed);assert(advanceRegion(z));assert(z.room==='c2r0');
+for(let c of REGIONS.slice(1)){let room=c.start;assert(z.room===room);assert(!canTravel(z,c.bossRoom));assert(!advanceRegion(z));mark(z,room);assert(travel(z,c.goals[0]));let r=roomBy(z.room);assert(startPuzzle(z,r.task));assert(submit(z,answer(taskBy(r.task))).ok);assert(finishPuzzle(z));assert(travel(z,c.elite));win(z,roomBy(z.room).foe);assert(travel(z,c.goals[1]));r=roomBy(z.room);assert(startPuzzle(z,r.task));assert(submit(z,answer(taskBy(r.task))).ok);assert(finishPuzzle(z));assert(bossReady(z));assert(travel(z,c.bossRoom));win(z,roomBy(z.room).foe);assert(has(z,c.bossRoom));assert(z.completed===(c.id===6));assert(advanceRegion(z)===(c.id<6));}
+assert(z.completed);assert(examProgress(z).length===24);assert(examProgress(z).every(e=>e.passed));for(let r of ROOMS.filter(r=>r.id.startsWith('extra_'))){let t=initial();t.room=r.id;assert(!startBattle(t,r.foe));t.certified=TOPICS.map(x=>x.id);win(t,r.foe);assert(has(t,r.id));}assert(loadState(JSON.stringify(z)).completed);console.log('PASS',TASKS.length,'tasks;',ROOMS.length,'rooms;',TOPICS.length,'topics; all region routes, boss transitions, save');`,{assert,console});
