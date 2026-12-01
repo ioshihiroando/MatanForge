@@ -1,1 +1,12 @@
 .idea/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.log
+playwright-report/
+test-results/
+Matan-Forge.html
