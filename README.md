@@ -1,6 +1,6 @@
 # MatanForge Motion · «Расколотая аксиома»
 
-**v4 · 02.12.2026 · Курсовой проект МАИ · команда из трёх студентов**
+**v5 · 02.12.2026 · Курсовой проект МАИ · команда из трёх студентов**
 
 MatanForge — браузерный математический рогалик для студентов первого семестра и тех, кто повторяет соответствующие темы. В шести обезличенных интервью студенты описали затруднение при самостоятельной работе: распознать знакомый приём и обосновать ключевой шаг решения. В игре можно увидеть приём в эксперименте и разобранном примере, применить его в новой задаче и сразу получить обратную связь. [Интервью](interviews-processed.md) · [Продуктовое решение](mvp-decision.md)
 
@@ -64,7 +64,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - [Итог сеанса с названиями инструментов и результатами](docs/evidence/mcp/mcp_screen_2.png)
 - [Активность обеих интеграций в интерфейсе Codex](docs/evidence/mcp/mcp_screen_3.png)
 
-Участник 3 отдельно вызвал Microsoft Learn Docs Search и Docs Fetch для документации по `localStorage`. Его вызов DeepWiki Read Wiki Structure для `microsoft/TypeScript` зафиксирован в журнале. Для включения второго кадра в комплект нужна копия без личных данных терминала. [Скриншот Microsoft Learn участника 3](docs/evidence/mcp/participant-3-microsoft-learn.png)
+Участник 3 отдельно вызвал Microsoft Learn Docs Search и Docs Fetch для документации по `localStorage` и DeepWiki Read Wiki Structure для `microsoft/TypeScript`. Обрезанные кадры сохраняют карточки инструментов и результаты. [Microsoft Learn](docs/evidence/mcp/participant-3-microsoft-learn-public.png) · [DeepWiki](docs/evidence/mcp/participant-3-deepwiki-public.png)
 
 Личное подтверждение MCP участника 2 и скриншоты игры добавляются по мере получения. [Подтверждения к сдаче и места для материалов](agent-status.md#подтверждения-к-сдаче)
 
