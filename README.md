@@ -66,7 +66,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Участник 3 отдельно вызвал Microsoft Learn Docs Search и Docs Fetch для документации по `localStorage` и DeepWiki Read Wiki Structure для `microsoft/TypeScript`. Обрезанные кадры сохраняют карточки инструментов и результаты. [Microsoft Learn](docs/evidence/mcp/participant-3-microsoft-learn-public.png) · [DeepWiki](docs/evidence/mcp/participant-3-deepwiki-public.png)
 
-Личное подтверждение MCP участника 2 и скриншоты игры добавляются по мере получения. [Подтверждения к сдаче и места для материалов](agent-status.md#подтверждения-к-сдаче)
+Участник 2 использовал GitHub MCP для получения коммита, файлов и сравнения ревизий при независимой проверке исправления Escape. На втором кадре видны применение скилла QA и итог проверки исходного кода. [Вызовы GitHub MCP](docs/evidence/mcp/participant-2-mcp.png) · [Результат QA](docs/evidence/mcp/participant-2-qa-result.png)
+
+Скриншоты игры добавляются по мере получения. [Подтверждения к сдаче и места для материалов](agent-status.md#подтверждения-к-сдаче)
 
 ## Проверки
 

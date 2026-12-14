@@ -1,6 +1,6 @@
 # Реестр агентных ролей и подтверждений
 
-**v17 · 06.12.2026**
+**v18 · 06.12.2026**
 
 ## Завершение технического QA · 06.12.2026
 
@@ -10,6 +10,7 @@
 
 - **Подготовка комплекта.** В Codex для CLion на Windows вызов `collaboration.spawn_agent` с `agent_type="developer"` и `task_name="developer"` вернул `/root/developer`. Агент прочитал проектный [скилл Developer](.agents/skills/developer/SKILL.md), сверил спецификацию, интерфейс и архитектуру, обновил [README](README.md) и выполнил оба Node-теста. Результат передан основному сеансу. Точную модель дочерней задачи инструмент не показал.
 - **Участник 2.** В Codex для CLion на Windows отдельная задача `/root/p2_motion_qa` применила [скилл QA](.agents/skills/qa/SKILL.md). Агент независимо решил задачи двух модулей, сравнил исполняемые данные и проверил уроки в Chrome. Кампанию проверил основной сеанс. Точная модель неизвестна. [Результаты участника 2](review.md#участник-2--математический-qa-и-интерфейс)
+- **Подтверждение итоговой проверки участника 2.** В отдельном сеансе Codex для VS Code на Windows (в интерфейсе указана GPT-6.2 Sol High) видны вызовы GitHub MCP `fetch_commit`, `fetch_file`, `search_branches` и `compare_commits`. Отдельный агент `/root/qa_motion_escape` применил проектный скилл QA и завершил статическую проверку Escape и Enter. Модель дочерней задачи неизвестна. Браузерный повтор в этом сеансе отмечен как невыполненный. [Вызовы и запуск агента](docs/evidence/mcp/participant-2-mcp.png) · [Применение скилла и результат](docs/evidence/mcp/participant-2-qa-result.png)
 - **Участник 3.** В Codex для CLion на Windows задачи `/root/p3_motion_qa` и `/root/p3_numeric_escape` применили соответственно [скилл QA](.agents/skills/qa/SKILL.md) и [скилл Developer](.agents/skills/developer/SKILL.md). Первая проверила учебные сценарии и повторно сверила исправления фокуса и записи пределов. Вторая исправила Escape в числовой «Мастерской», после чего основной сеанс проверил закрытие окна, сохранение черновика и отправку ответа по Enter. Точные модели неизвестны. [Результаты участника 3](review.md#участник-3--независимый-qa-учебных-сценариев-и-игровой-логики)
 - **Сторонние MCP.** Три кадра диагностики TL-01 сохранены в [каталоге MCP](docs/evidence/mcp). Участник 3 в Codex для VS Code отдельно вызвал Microsoft Docs Search и Microsoft Docs Fetch по `localStorage`. На кадре раскрыты ответы со статьями *View and edit local storage* и *Store data on the device*. На отдельном кадре DeepWiki видны вызов Read Wiki Structure для `microsoft/TypeScript` и результат. В исходнике DeepWiki видна модель GPT-6.2 Sol Medium. Модель сеанса Microsoft Learn на соответствующем кадре не видна. Для комплекта подготовлены две копии с точной обрезкой панели вызова и без исходных EXIF и XMP. Оба исходника с данными терминала доступны в коммите `caebe88e987dd1d459f0943604b0398b79b3cca3` ветки `feat/math-ui`. Исходник Microsoft Learn также входит в коммит сдачи `49efcb5`. [Копия Microsoft Learn](docs/evidence/mcp/participant-3-microsoft-learn-public.png) · [Копия DeepWiki](docs/evidence/mcp/participant-3-deepwiki-public.png)
 - **Проверка доступа.** GitHub MCP `get_repo` в основном сеансе вернул видимость `private` для репозитория сдачи. Сведения о доступе преподавателя тимлид проверяет при передаче.
@@ -20,8 +21,6 @@
 |---|---|---|
 | Тимлид | Раскрытая карточка личного MCP-вызова с параметрами и ответом. Текущие кадры TL-01 показывают ход и итог сеанса. | `docs/evidence/mcp/participant-1-mcp.png` · README, «Сторонние MCP и скриншоты» |
 | Тимлид | Запуск отдельной задачи, применение собственного скилла и полученный документ или результат. | `docs/evidence/participant-1-agent-skill.png` · этот раздел |
-| Участник 2 | Личный внешний MCP-вызов с инструментом, параметрами и результатом. | `docs/evidence/mcp/participant-2-mcp.png` · README, «Сторонние MCP и скриншоты» |
-| Участник 2 | Запуск Designer или QA, применение собственного скилла и итог задачи. | `docs/evidence/participant-2-agent-skill.png` · этот раздел |
 | Участник 3 | Запуск QA или Developer, применение собственного скилла и итог задачи. | `docs/evidence/participant-3-agent-skill.png` · этот раздел |
 | Тимлид | Работающий урок «Мастерской» с разбором и отдельный игровой экран кампании. | `docs/evidence/game-workshop.png` и `docs/evidence/game-campaign.png` · README, «Демонстрация» |
 | Тимлид | После реального пилота записать SHA, обезличенные результаты 3–5 студентов, затруднения и результаты повторной проверки. | `docs/evidence/pilot-results.md` · [паспорт проекта](project-plan.md) и README, «Сохранения и ограничения» |
