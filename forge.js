@@ -54,7 +54,7 @@ function forgeTitle(){
 }
 function studyHeader(){return `<header class="top forge-study-header"><a class="wordmark" data-act="title" href="#">Matan Forge <span>/ АКАДЕМИЯ</span></a><nav aria-label="Навигация">${act('study-back','Каталог тем')}${act('axiom-exam','Экзамен')}${act('book','Кодекс')}${act('syllabus','Программа')}${act('journal','Дневник')}${act('settings','Настройки')}${act('recover-scene','↻ Сцена')}${act('title','Главное меню')}</nav><div class="chapter-tag">СВОБОДНЫЙ РЕЖИМ</div></header>`;}
 function studyRows(){
-  let q=studyQuery.toLowerCase().trim().replace(/ё/g,'е');
+  const q=studyQuery.toLowerCase().trim().replace(/ё/g,'е').replace(/^№\s*(\d+)$/, '$1');
   let list=TOPICS.filter(t=>{let l=LESSONS[t.id];let txt=[t.title,t.symbol,t.definition,t.intuition,t.theorem,t.exam?'вопрос '+t.exam:'',l.npc,t.exam===24?'Тейлор Маклорен остаточный член':''].join(' ').toLowerCase().replace(/ё/g,'е');return (!studyFilter||q||studyFilter===(t.chapter||1))&&(!q||txt.includes(q)||String(t.exam||'')===q);});
   return list.length?list.map(t=>{let checked=s.certified.includes(t.id),m=mastery(s,t.id),draft=s.learning?.id===t.id||s.drafts?.[t.id];return `<button class="study-row ${topic===t.id?'chosen':''}" data-study-topic="${t.id}" aria-pressed="${topic===t.id}"><span class="study-symbol">${esc(t.symbol)}</span><span><b>${esc(t.title)}</b><small>Книга ${t.chapter||1}${t.exam?' · экзамен №'+t.exam:''}${draft?' · есть черновик':''}</small></span><i class="${checked?'cert':''}" title="${checked?'Урок пройден':'Урок не пройден'}">${checked?'✓':'○'}</i></button>`;}).join(''):'<p class="study-empty">Ничего не найдено. Выбери «Все темы» или измени запрос.</p>';
 }
